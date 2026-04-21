@@ -40,12 +40,7 @@
         <div class="md:hidden h-16"></div>
     @endif
 </div>
-<!-- Chat Widget -->
-@if (auth()->check() && ! auth()->user()->hasRole('Admin'))
-    <div id="chat-widget-root">
-        <chat-widget></chat-widget>
-    </div>
-@endif
+
 
 </body>
 

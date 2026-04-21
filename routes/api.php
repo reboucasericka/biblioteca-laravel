@@ -6,7 +6,6 @@ use App\Http\Controllers\Api\BookAvailabilityAlertApiController;
 use App\Http\Controllers\Api\BookSuggestionApiController;
 use App\Http\Controllers\Api\CartActivityController;
 use App\Http\Controllers\Api\CategoryApiController;
-use App\Http\Controllers\Api\ChatApiController;
 use App\Http\Controllers\Api\CheckoutController;
 use App\Http\Controllers\Api\FavoriteController;
 use App\Http\Controllers\Api\GoogleBooksApiController;
@@ -74,27 +73,5 @@ Route::middleware(['auth:sanctum', 'update.last.seen'])->group(function () {
     Route::post('/books/{book}/favorite', [FavoriteController::class, 'store']);
     Route::delete('/books/{book}/favorite', [FavoriteController::class, 'destroy']);
 
-    Route::prefix('chat')->group(function () {
-        Route::get('/presence', [ChatApiController::class, 'presence']);
-        Route::post('/presence/status', [ChatApiController::class, 'setPresenceStatus']);
-        Route::get('/users', [ChatApiController::class, 'users']);
-        Route::get('/rooms', [ChatApiController::class, 'rooms']);
-        Route::post('/rooms', [ChatApiController::class, 'storeRoom']);
-        Route::patch('/rooms/{room}', [ChatApiController::class, 'updateRoom']);
-        Route::put('/rooms/{room}', [ChatApiController::class, 'updateRoom']);
-        Route::post('/rooms/{room}/invite', [ChatApiController::class, 'inviteUser']);
-        Route::post('/rooms/{room}/users', [ChatApiController::class, 'inviteUser']);
-        Route::delete('/rooms/{room}', [ChatApiController::class, 'destroyRoom']);
-        Route::delete('/rooms/{room}/users/{user}', [ChatApiController::class, 'removeUser']);
-        Route::delete('/conversations/{conversation}', [ChatApiController::class, 'destroyConversation']);
-        Route::post('/direct/{user}', [ChatApiController::class, 'startDirect']);
-        Route::get('/direct/{conversation}', [ChatApiController::class, 'directMessages']);
-        Route::get('/rooms/{room}/messages', [ChatApiController::class, 'roomMessages']);
-        Route::get('/unread-count', [ChatApiController::class, 'unreadCount']);
-        Route::post('/messages', [ChatApiController::class, 'storeMessage']);
-        Route::put('/messages/{message}', [ChatApiController::class, 'updateMessage']);
-        Route::delete('/messages/{message}', [ChatApiController::class, 'destroyMessage']);
-        Route::post('/upload', [ChatApiController::class, 'upload']);
-        Route::post('/messages/read', [ChatApiController::class, 'markAsRead']);
-    });
+   
 });

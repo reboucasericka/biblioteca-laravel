@@ -15,7 +15,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(RolesSeeder::class);
+        $this->call([
+            RolesSeeder::class,
+            PublisherSeeder::class,
+            AuthorSeeder::class,
+            CategorySeeder::class,
+            BookSeeder::class,
+        ]);
 
         $admin = User::firstOrCreate(
             ['email' => 'reboucasericka@gmail.com'],

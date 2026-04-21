@@ -53,9 +53,6 @@
     <div class="md:hidden h-16"></div>
 
     @stack('modals')
-    <div id="chat-widget-root">
-        <chat-widget></chat-widget>
-    </div>
     @livewireScripts
 </body>
 </html>

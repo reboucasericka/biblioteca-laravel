@@ -6,8 +6,8 @@
         <div></div>
         <!-- telefone centro -->
         <div class="flex items-center justify-center gap-4">
-            <span>(+351) 912 349 054</span>
-            <a href="{{ route('chat.index') }}" class="btn btn-xs rounded-full border-0 bg-white/15 text-white hover:bg-white/25">Suporte</a>
+            <span>(+351) 966 713 498</span>
+
         </div>
 
         <!-- redes sociais direita -->
@@ -42,7 +42,7 @@
         </a>
 
 
-        
+
 
 
         {{-- Mesma pesquisa Google (API) que em Livros / Autores / Editoras — sempre no centro da barra escura --}}
@@ -51,7 +51,7 @@
 
 
 
-       
+
         <!-- CONTA + CARRINHO NÃO MEXER NADA AQUI MODIFICADO 26/03/2026-->
         <div class="flex items-center justify-end gap-4 text-sm font-medium">
 
@@ -59,8 +59,8 @@
             @php($user = Auth::user())
 
             {{-- Sair sempre visível para utilizadores autenticados --}}
-           
-            
+
+
 
             <div x-data="{ open: false }" class="relative">
 

@@ -1,4 +1,4 @@
-{{-- Metas para JS (chat, axios, etc.): só no <head>, nunca no corpo da página. --}}
+{{-- Metas para JS (axios, etc.): só no <head>, nunca no corpo da página. --}}
 @auth
     <meta name="user-id" content="{{ (int) auth()->id() }}">
     <meta name="user-name" content="{{ auth()->user()->name }}">

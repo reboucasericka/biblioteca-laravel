@@ -107,9 +107,7 @@
 
     @stack('modals')
     @livewireScripts
-    <div id="chat-widget-root">
-        <chat-widget></chat-widget>
-    </div>
+    
 </body>
     
 

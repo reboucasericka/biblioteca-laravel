@@ -6,7 +6,6 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
@@ -108,37 +107,4 @@ class User extends Authenticatable
         return $this->belongsToMany(Book::class, 'favorites')->withTimestamps();
     }
 
-    public function sentMessages(): HasMany
-    {
-        return $this->hasMany(Message::class);
-    }
-
-    public function chatRooms(): BelongsToMany
-    {
-        return $this->belongsToMany(ChatRoom::class, 'chat_room_user')
-            ->withPivot(['role'])
-            ->withTimestamps();
-    }
-
-    public function directConversationsAsUserOne(): HasMany
-    {
-        return $this->hasMany(DirectConversation::class, 'user_one_id');
-    }
-
-    public function directConversationsAsUserTwo(): HasMany
-    {
-        return $this->hasMany(DirectConversation::class, 'user_two_id');
-    }
-
-    public function messageReads(): HasMany
-    {
-        return $this->hasMany(MessageRead::class);
-    }
-
-    public function readMessages(): BelongsToMany
-    {
-        return $this->belongsToMany(Message::class, 'message_reads')
-            ->withPivot(['read_at'])
-            ->withTimestamps();
-    }
 }

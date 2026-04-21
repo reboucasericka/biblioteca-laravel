@@ -13,7 +13,7 @@
 <a href="{{ route('users.index') }}" class="{{ $itemClass }}">Utilizadores</a>
 <a href="{{ route('orders.index') }}" class="{{ $itemClass }}">Pedidos</a>
 <a href="{{ route('logs.index') }}" class="{{ $itemClass }}">Logs</a>
-<a href="{{ route('chat.index') }}" class="{{ $itemClass }}">Chat</a>
+
 
 <script>
     (function () {

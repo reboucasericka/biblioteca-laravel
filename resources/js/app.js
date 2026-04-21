@@ -6,9 +6,6 @@ import { createPinia } from 'pinia';
 import BooksTable from './components/admin/BooksTable.vue';
 
 window.showToast = showToast;
-if (typeof window.chatUnreadCount !== 'number') {
-  window.chatUnreadCount = 0;
-}
 
 /** Preview de imagem em inputs file (usado em formulários Blade; deve estar no window para não ter <script> dentro de #app). */
 window.previewImage = function (input, previewId) {
@@ -131,8 +128,6 @@ import SalesDashboard from './components/admin/SalesDashboard.vue';
 import AdminStockTools from './components/admin/AdminStockTools.vue';
 import UsersTable from './components/admin/UsersTable.vue';
 import ReviewsTable from './components/admin/ReviewsTable.vue';
-import ChatLayout from './components/chat/ChatLayout.vue';
-import ChatWidget from './components/chat/ChatWidget.vue';
 
 // Criar a app Vue e montar em #app; o HTML dentro de #app é usado como template,
 // mas evitamos manipular innerHTML manualmente.
@@ -161,7 +156,6 @@ app.component('sales-dashboard', SalesDashboard);
 app.component('admin-stock-tools', AdminStockTools);
 app.component('users-table', UsersTable);
 app.component('reviews-table', ReviewsTable);
-app.component('chat-layout', ChatLayout);
 if (appEl) {
   app.mount('#app');
 }
@@ -170,12 +164,4 @@ if (appEl) {
 if (!window.Livewire) {
   window.Alpine = Alpine;
   Alpine.start();
-}
-
-const widgetEl = document.getElementById('chat-widget-root');
-if (widgetEl) {
-  const widgetApp = createApp({});
-  widgetApp.use(createPinia());
-  widgetApp.component('chat-widget', ChatWidget);
-  widgetApp.mount('#chat-widget-root');
 }

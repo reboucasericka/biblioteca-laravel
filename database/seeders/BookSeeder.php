@@ -7,9 +7,13 @@ use Illuminate\Database\Seeder;
 use App\Models\Book;
 use App\Models\Author;
 use App\Models\Publisher;
+use Illuminate\Support\Facades\Storage;
 
 class BookSeeder extends Seeder
 {
+    /** @var string[] */
+    private const LOCAL_COVER_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
+
     /**
      * Run the database seeds.
      */
@@ -155,20 +159,45 @@ class BookSeeder extends Seeder
                 continue;
             }
 
-            $book = Book::firstOrCreate(
-                ['isbn' => $data['isbn']],
-                [
-                    'name' => $data['name'],
-                    'bibliography' => $data['bibliography'],
-                    'price' => $data['price'],
-                    'publisher_id' => $pub->id,
-                    'stock' => rand(5, 20),
-                    'reserved_stock' => 0,
-                ]
-            );
+            $book = Book::firstOrNew(['isbn' => $data['isbn']]);
+            $localCover = $this->resolveLocalCoverPath($data['isbn']);
+
+            $book->fill([
+                'name' => $data['name'],
+                'bibliography' => $data['bibliography'],
+                'price' => $data['price'],
+                'publisher_id' => $pub->id,
+                // Mantém estratégia robusta: capa local preferencial e URL externa como fallback.
+                'cover' => $localCover,
+                'thumbnail_url' => $this->buildThumbnailUrl($data['isbn']),
+            ]);
+
+            if (!$book->exists) {
+                $book->stock = rand(5, 20);
+                $book->reserved_stock = 0;
+            }
+
+            $book->save();
 
             $authorIds = $authors->whereIn('name', $data['authors'])->pluck('id')->toArray();
             $book->authors()->syncWithoutDetaching($authorIds);
         }
+    }
+
+    private function resolveLocalCoverPath(string $isbn): ?string
+    {
+        foreach (self::LOCAL_COVER_EXTENSIONS as $ext) {
+            $relativePath = "book-covers/{$isbn}.{$ext}";
+            if (Storage::disk('public')->exists($relativePath)) {
+                return $relativePath;
+            }
+        }
+
+        return null;
+    }
+
+    private function buildThumbnailUrl(string $isbn): string
+    {
+        return "https://covers.openlibrary.org/b/isbn/{$isbn}-L.jpg";
     }
 }
