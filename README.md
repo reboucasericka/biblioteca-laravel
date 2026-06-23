@@ -1,6 +1,36 @@
 # Biblioteca
 
-Sistema de gestão de biblioteca desenvolvido em Laravel, com área pública, dashboards por perfil (`Admin` e `Cidadao`), API autenticada e funcionalidades de catálogo, requisições e checkout.
+Sistema de gestão de biblioteca desenvolvido em Laravel 12, criado para apoiar o controlo de livros, empréstimos, devoluções e disponibilidade de exemplares.
+
+A aplicação permite gerir o catálogo bibliográfico, empréstimos, devoluções, utilizadores e pagamentos, integrando autenticação segura, APIs externas e dashboards diferenciados por perfil de utilizador.
+
+## Objetivo do Projeto
+
+Sistema desenvolvido para apoiar a gestão de bibliotecas através da organização do catálogo, controlo de empréstimos e devoluções, gestão de utilizadores e integração de serviços externos.
+
+O objetivo é centralizar a informação e automatizar processos administrativos normalmente realizados de forma manual.
+
+## Principais funcionalidades:
+
+- Gestão de livros, autores, editoras e categorias
+- Empréstimos e devoluções de exemplares
+- Controlo de disponibilidade e histórico
+- Integração com Google Books API
+- Checkout e pagamentos com Stripe
+- Sistema de permissões e autenticação segura
+
+
+## Tecnologias Utilizadas
+
+- Laravel 12
+- PHP 8.2
+- MySQL / SQLite
+- Vue 3
+- Tailwind CSS
+- Sanctum
+- Jetstream
+- Stripe
+- Google Books API
 
 ## Screenshots
 
